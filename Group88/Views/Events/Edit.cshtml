@@ -1,0 +1,62 @@
+@model Event
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h2 class="mb-3">Edit Event</h2>
+
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control"/>
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" type="datetime-local" class="form-control"/>
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-4">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control"/>
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control"/>
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+        <div class="col-sm-4">
+            <label asp-for="CategoryId" class="form-label">Category</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories"></select>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="submit" asp-action="Delete" class="btn btn-outline-danger"
+                onclick="return confirm('Are you sure?');">Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@if (Model.Quantity <= 0)
+{
+    <div class="alert alert-danger mt-3">
+        <strong>Out of Stock!</strong>
+    </div>
+}
+else if (Model.Quantity > 0 && Model.Quantity <= 10)
+{
+    <div class="alert alert-warning mt-3">
+        <strong>Low availability:</strong> only @Model.Quantity tickets left.
+    </div>
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

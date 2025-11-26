@@ -1,0 +1,38 @@
+:root{
+  --bs-body-font-family: "Raleway", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-primary: #ff4fa3;
+}
+
+html {
+  font-family: "Raleway", sans-serif !important;
+}
+
+a, .link-primary { color: #ff4fa3; }
+a:hover { color: #e04492; }
+
+.btn-primary{
+  background-color: #ff4fa3 !important;
+  border-color: #ff4fa3 !important;
+}
+.btn-primary:hover{
+  background-color: #e04492 !important;
+  border-color: #e04492 !important;
+}
+.btn-outline-primary{
+  color: #ff4fa3 !important;
+  border-color: #ff4fa3 !important;
+}
+.btn-outline-primary:hover{
+  color: #fff !important;
+  background-color: #ff4fa3 !important;
+  border-color: #ff4fa3 !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link { color: #ffffff !important; }
+.navbar .nav-link:hover { color: #ff4fa3 !important; }
+
+.form-control:focus, .form-select:focus{
+  border-color: #ff4fa3 !important;
+  box-shadow: 0 0 0 .2rem rgba(255,79,163,.25) !important;
+}

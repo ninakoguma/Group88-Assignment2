@@ -1,0 +1,30 @@
+@model Group88.Models.Purchase
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5">Thank You!</h1>
+        <p class="lead">We have confirmed your order.</p>
+    </div>
+    
+<div class="row">
+<div class="col-md-8 mx-auto">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>Order Details</h4>
+            <h3>@Model.Event.Title</h3>
+            <p class="mb-1"><strong>Date:</strong> @Model.Event.Date.ToString("MMM dd, yyy h:mm tt")</p>
+            <p class="mb-1"><strong>Price per ticket:</strong> @Model.Event.Price.ToString("C")</p>
+            <p class="mb-1"><strong>Total Tickets Purchased:</strong> @Model.Quantity</p>
+            <p class="mb-1"><strong>Total Cost:</strong> @Model.TotalCost.ToString("C")</p>
+            <p class="mb-1"><strong>Purchase Date:</strong> @Model.PurchaseDate.ToString("MMM dd, yyy")</p>
+            <p class="mb-1"><strong>Customer Name:</strong> @Model.GuestName</p>
+            <p><strong>Email:</strong> @Model.GuestEmail</p>
+            </div>
+    </div>
+</div>
+</div>
+</div>

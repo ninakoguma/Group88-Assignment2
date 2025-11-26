@@ -1,0 +1,76 @@
+@model Group88.Models.Event
+@{
+    ViewData["Title"] = "Purchase Tickets";
+}
+
+<div class="container py-4">
+    <form asp-action="ConfirmPurchase" method="post" id="purchaseForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="EventId" value="@Model.Id">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4>@Model.Title</h4>
+                        <p class="text-muted mb-2">@Model.Category?.Name</p>
+                        <p class="mb-1"><strong>Date:</strong> @Model.Date.ToString("MMM dd, yyy h:mm tt")</p>
+                        <p class="mb-0"><strong>Price per ticket:</strong> @Model.Price.ToString("C")</p>
+                        <p class="mb-0"><strong>Tickets Available:</strong> @Model.Quantity</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>Ticket Quantity</h5>
+                        <p>Please select the amount of tickets you want to purchase.</p>
+                        <label class="form-label">Number of Tickets</label>
+                        <div class="input-group" style="max-width: 200px;">
+                            <input type="number" class="form-control text-center" value="1" min="1" max="@Model.Quantity">
+                        </div>
+
+                        <input type="hidden" name="Quantity" value="1">
+                    </div>
+                </div>
+            
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Guest Information</h5>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" name="GuestName" placeholder="First and Last Name" required>
+                            <label>First and Last Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" name="GuestEmail" placeholder="name@email.com" required>
+                            <label>Email Address</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card sticky-top">
+                    <div class="card-body">
+                            <h5>Order Summary</h5>
+                            <p><strong>Ticket Quantity:</strong> <span id="displayQuantity">1</span> ticket(s)</p>
+                            <p><strong>Price per ticket:</strong> @Model.Price.ToString("C")</p>
+                            <p><strong>Total:</strong> <span id="displayTotal"> @Model.Price.ToString("C")</span></p>
+                            <button type="submit" class="btn btn-primary">Complete Purchase</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelector('input[type="number"]').addEventListener('input', function (){
+          
+            const quantity = this.value;
+            const price = @Model.Price;
+            document.getElementById('displayQuantity').textContent = quantity;
+            document.getElementById('displayTotal').textContent = '$' + (quantity * price).toFixed(2);
+            document.querySelector('input[name="Quantity"]').value = quantity;
+        });
+    </script>
+}
